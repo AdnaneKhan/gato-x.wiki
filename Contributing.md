@@ -8,6 +8,14 @@ My goal with Gato-X is to never miss a reachable GitHub Actions vulnerability th
 
 Gato-X currently does not analyze called code within the repository (so if a bash script performs the checkout outside of a run step Gato-X will miss it), but for any vulnerability that can be understood only be looking at yml files, Gato-X should find it. If it does not, then I consider that bug.
 
+## Unit Test Coverage
+
+Any new unit tests will be greatly appreciated.
+
+## Code Improvements
+
+If you see an opportunity to improve code efficiency or clean up the code feel free to propose changes. I'll be the first to admit that some of Gato-X's codebase has gotten a bit messy.
+
 ## Report Bugs
 
 Gato-X is a side project. As a result, there are likely edge cases that will trigger errors or crashes. If you encounter any, please report them along with information to reproduce the issue.
