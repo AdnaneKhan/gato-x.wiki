@@ -24,10 +24,29 @@ In this case, Gato-X has detected a potential Pwn Request that does contain a pe
 
 # RoR Attack
 
+Gato-X's Runner-on-Runner attack feature automates the process of creating a private "C2 Repository", hosting an installation payload within a Gist, and delivering the payload with a fork pull request.
+
+In order to conduct this attack, you will need to know the operating system _and_ architecture of the self-hosted runner you are targeting. Typically, you can determine this by observing workflow run logs.
+
+Below is a simple example of using Gato-X to install a RoR on a repository that is using a Linux x64 runner that has the `gpu` label attached.
+
+`gato-x attack -pr -t targetOrg/targetRepo --target-os linux --target-arch x64 --labels gpu`
+
 # Secrets Exfiltration
+
+If you have a GitHub PAT with the `repo` and `workflow` scopes, you can use Gato-X to exfiltrate all GitHub Actions secrets from a repository. Under the hood, Gato-X will trigger a new workflow in a feature branch that will use all accessible secrets, encrypt them, and then exfiltrate them as a GitHub workflow run artifact. Gato-X will then download the artifact and decrypt the secrets.
+
+The `-d` or `--delete-run` flag will delete the resulting workflow run, making it harder for someone to detect secrets exfiltration.
+
+`gato-x a --secrets -t targetOrg/targetRepo -d`
 
 # Search
 
+Gato-X offers a lightweight wrapper around both SourceGraph and GitHub code search. By default, Gato-X will use a query designed to identify potential self-hosted runners in a workflow.
+
 ## SourceGraph
 
+
+
 ## GitHub Code Search
+
