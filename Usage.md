@@ -1,6 +1,6 @@
 # Self-Hosted Runner Enumeration
 
-Gato-X takes a slightly different approach to self-hosted runner enumeration than the original Gato tool. Gato-X uses yaml analysis to pre-filter potential self-hosted runners (to determine potential runner workflows), but Gato-X will not product a report in the CLI output unless it detects a runner in a recent workflow run log.
+Gato-X takes a slightly different approach to self-hosted runner enumeration than the original Gato tool. Gato-X uses yaml analysis to pre-filter potential self-hosted runners (to determine if a workflow job doesn't use an explicit GitHub hosted runner), but Gato-X will *not* product a report in the CLI output _unless_ it detects a runner in a recent workflow run log. Furthermore, Gato-X contains optimizations to query run logs only in workflows it pre-filters. The optimizations increase enumeration speed and allow Gato-X to enumerate multiple runners within a repository instead of stopping at the first.
 
 To check an organization for self-hosted runners, simply use: `gato-x enum -t <ORG>`
 
@@ -8,7 +8,7 @@ Below is an example of self-hosted runner enumeration on `google/jax` which is a
 
 ![image](https://github.com/user-attachments/assets/b76b2803-a89c-41b2-86a8-5da993b55cf0)
 
-If Gato-X identifies that a runner is `NON-EPHEMERAL` it means that Gato-X detected the use of a checkout operation with a `Cleaning the repository` step. This can lead to a false positive if a workflow uses an ephemeral runner and uses `actions/checkout` twice with the same repository.
+If Gato-X identifies that a runner is `NON_EPHEMERAL` it means that Gato-X detected the use of a checkout operation with a `Cleaning the repository` step. This can lead to a false positive if a workflow uses an ephemeral runner and uses `actions/checkout` twice with the same repository.
 
 Similarly, if a Gato-X identifies a runner as `EPHEMERAL` it means it did not detect the use of `actions/checkout` with a clean step. Sometimes workflows will delete the checked out repository directory, so if a Gato-X marks a runner as ephemeral, but the machine name and runner name are static over multiple runs, then it is worth investigating if there is a clean step in the workflow. This can also manifest if the workflow does not check out code at all.
 
@@ -42,7 +42,7 @@ else
 fi
 ```
 
-# RoR Attack
+# Runner-on-Runner Attack
 
 Gato-X's Runner-on-Runner attack feature automates the process of creating a private "C2 Repository", hosting an installation payload within a Gist, and delivering the payload with a fork pull request.
 
@@ -82,6 +82,7 @@ options:
 
 To search through sourcegraph, use the `--sourcegraph` flag combined with the `-q` parameter. If the flag is excluded, then
 it will use the default self-hosted runner search query coded into Gato-X.
+
 
 
 ## GitHub Code Search
