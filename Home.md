@@ -18,7 +18,7 @@ The target audience for Gato-X is Red Teamers, Bug Bounty Hunters, and Security 
 
 ## What about Gato?
 
-I led the development of [Gato](https://github.com/praetorian-inc/gato) while at my previous employer. Unfortunately, outside of the initial development sprint leading up to the original tool release, my previous employer didn't care to actually fund (read: provide overhead time) to develop the tool. As such, the original tool is not actively maintained. As of now, the only reason to use the original Gato is if you need to run it on an older Python version because Gato-X requires Python 3.10 or greater.
+I led the development of [Gato](https://github.com/praetorian-inc/gato) while at my previous employer. Unfortunately, outside of the initial development sprint leading up to the original tool release, my previous employer didn't care to actually fund (read: provide overhead time) development of the tool. As such, the original tool is not actively maintained. As of now, the only reason to use the original Gato is if you need to run it on an older Python version because Gato-X requires Python 3.10 or greater.
 
 ## What Gato-X is **NOT**
 
