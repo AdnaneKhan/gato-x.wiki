@@ -16,6 +16,13 @@ Gato-X is an offensive security tool designed to identify exploitable GitHub Act
 
 The target audience for Gato-X is Red Teamers, Bug Bounty Hunters, and Security Engineers looking to identify misconfigurations. I've personally used Gato-X to earn multiple five-figure bug bounties. I am making it public to empower ethical hackers to report these issues to open-source projects.
 
+You can find the slides for the BlackHat 24 and DEF CON 32 talks where John Stawinski and I demonstrated Gato-X along with GitHub Actions TTPs below:
+
+[BH2024_SH_Runners.pdf](https://github.com/user-attachments/files/16575912/BH2024_SH_Runners_v8.pdf)
+
+
+[Khan_Stawinski_GrandTheftActions_PDFSlides.pdf](https://github.com/user-attachments/files/16575910/Khan_Stawinski_GrandTheftActions_PDFSlides_v2.pdf)
+
 ## What about Gato?
 
 I led the development of [Gato](https://github.com/praetorian-inc/gato) while at my previous employer. Outside of the initial development sprint leading up to the original tool release, my previous employer didn't fund (read: provide overhead time) development of the tool. As such, the original tool is not actively maintained. As of now, the only reason to use the original Gato is if you need to run it on an older Python version because Gato-X requires Python 3.10 or greater.
