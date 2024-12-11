@@ -2,7 +2,31 @@
 
 ## Installation
 
-Refer to the project's [README](https://github.com/adnaneKhan/gato-x) for installation instructions from source or from [PyPi](https://pypi.org/project/gato-x/).
+Gato-X is published on PyPi, so you can simply install it with `pip install gato-x`.
+
+In order to install the tool from source, simply clone the repository and use pip install or pipx.
+
+#### Pip
+
+We recommend using a virtual environment for `pip`.
+
+```
+git clone https://github.com/AdnaneKhan/gato-x
+cd gato-x
+python3 -m venv venv
+source venv/bin/activate
+pip install .
+```
+
+#### Pipx
+
+```
+OR You can use pipx
+
+git clone https://github.com/AdnaneKhan/gato-x
+cd gato-x
+pipx install .
+````
 
 ## What is Gato-X?
 
@@ -29,6 +53,6 @@ I led the development of [Gato](https://github.com/praetorian-inc/gato) while at
 
 ## What Gato-X is **NOT**
 
-Gato-X is _NOT_ a holistic tool to evaluate the GitHub Actions security posture of a repository. Gato-X does not check check for best practices like GitHub Actions version pinning, branch protection, secure defaults, and other controls that are important but not directly exploitable. Gato-X's enumeration features focus on identifying exploitable issues in a GitHub repository. Exploitable issues mean an issue that can be exploited without any interaction from the maintainer (such as a Pwn Request), or an issue that can be exploited with mild social engineering (such as a GitHub Actions TOCTOU issue).
+Gato-X is _NOT_ a holistic tool to evaluate the GitHub Actions security posture of a repository. Gato-X does not check check for best practices like GitHub Actions version pinning, branch protection, secure defaults, and other controls that are important but not directly exploitable. Gato-X's enumeration features focus on identifying _exploitable_ issues in a GitHub repository. Exploitable issues mean an issue that can be exploited without any interaction from the maintainer (such as a Pwn Request), or an issue that can be exploited with mild social engineering (such as a GitHub Actions Time-of-Check-Time-of-Use issue).
 
 For general posture evaluation, there are better tools for the job like [OpenSSF ScoreCard](https://github.com/ossf/scorecard).
