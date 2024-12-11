@@ -16,4 +16,12 @@ Gato-X will typically generate a create workflow run event that uses a large num
 
 # Fork PR Attack
 
+Gato-X will create a very distinctive Yaml file when performing self-hosted runner takeover attacks:
+
+```
+
+```
+
+By default, the workflow name will be `test.yml` and the workflow file will contain a single job that downloads a payload from a Gist and pipes it to bash. The run name and branch name will also be random.
+
 # Workflow Triggering
