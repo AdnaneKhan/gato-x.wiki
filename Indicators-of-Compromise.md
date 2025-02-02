@@ -12,7 +12,30 @@ GitHub does not produce audit log events for GET requests, so Gato-X's enumerati
 
 # Secrets Exfiltration
 
-Gato-X will typically generate a create workflow run event that uses a large number of secrets (I believe this information is present in the audit log entry) quickly followed by a delete workflow run event.
+Gato-X will typically generate a create workflow run event that uses a large number of secrets (I believe this information is present in the audit log entry) quickly followed by a delete workflow run event. It will also create a new branch (randomly generated) and there will be a single `test.yml` workflow with the following structure.
+
+```
+name: eighbowjvb
+on:
+  push:
+    branches: eighbowjvb
+jobs:
+  testing:
+    runs-on:
+    - ubuntu-latest
+    steps:
+    - env:
+        VALUES: ${{ toJSON(secrets)}}
+      name: Prepare repository
+      run: "\ncat <<EOF > output.json\n$VALUES\nEOF\n                    "
+    - name: Run Tests
+      env:
+        PUBKEY: '-----BEGIN PUBLIC KEY-----
+          ...PUBLIC_KEY_HERE...
+          -----END PUBLIC KEY-----
+```
+
+On public repositories, you can see this in the Activity view for a repository (e.g. https://github.com/AdnaneKhan/Gato-X/activity)
 
 # Fork PR Attack
 
@@ -23,5 +46,3 @@ Gato-X will create a very distinctive Yaml file when performing self-hosted runn
 ```
 
 By default, the workflow name will be `test.yml` and the workflow file will contain a single job that downloads a payload from a Gist and pipes it to bash. The run name and branch name will also be random.
-
-# Workflow Triggering
